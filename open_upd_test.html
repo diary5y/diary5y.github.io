@@ -61,6 +61,9 @@
   function readLog() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function writeLog(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-20))); } catch (e) {} }
   var ttl = document.getElementById('ttl'), logEl = document.getElementById('log'), msg = document.getElementById('msg'), warm = document.getElementById('warm');
+  // 2026-12-26 同じタブで # の後ろだけが変わった時(止まる画面でブックマークを押した時)は、ブラウザがページを読み直さないので、自分で読み直す
+  window.addEventListener('hashchange', function () { location.reload(); });
+  if (p.wait === '1') { msg.textContent = 'いつものブックマークから、開いてください。'; return; }
   if (p.log === '1') {
     msg.textContent = '開いた時の記録（新しい順、最新20回）';
     var list = readLog().slice().reverse();
@@ -98,13 +101,16 @@
   var UPD_VERSION = '0.90.250';
   var UPD_URL = 'https://script.google.com/macros/s/AKfycby4TyVG5SKDqkTlIDHQrkJtKJOKY8BV_gnBaflcrPhqQ1MCYoNhSBW5fLkgv1qk1fZC/exec';
   var isPad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  function verLess(a, b) { var x = String(a).split('.'), y = String(b).split('.'); for (var i = 0; i < 3; i++) { var d = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0); if (d) return d < 0; } return false; }
+  // 版の番号：配った版は 1.0・1.1、試験用は 1.0_11(1.0 より新しく 1.1 より古い)。点の数字を順に比べ、同じなら _ の後ろを比べる
+  function verKey(v) { var a = String(v).split('_'), n = a[0].split('.'); return [n[0], n[1], n[2], a[1]].map(function (x) { return parseInt(x, 10) || 0; }); }
+  function verLess(a, b) { var x = verKey(a), y = verKey(b); for (var i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; }
   function hash(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); } // 番号そのものは残さない
   var UK = 'diary5yUpd_' + hash(s), upd = null, today0 = new Date().toDateString();
   try { upd = JSON.parse(localStorage.getItem(UK) || '{}'); localStorage.setItem(UK, JSON.stringify(upd)); } catch (eU) { upd = null; }
   function updSave(o) { try { localStorage.setItem(UK, JSON.stringify(o)); } catch (eS) {} }
-  function padStop(t) { msg.textContent = t + 'いつものブックマークから、もう一度開いてください。'; }
-  if (p.done && /^[0-9.]{5,12}$/.test(p.done)) {
+  // 住所を #wait=1 に替えておく：ブックマークと全く同じ住所のままだと、押しても # が変わらず、上の読み直しが働かないため
+  function padStop(t) { msg.textContent = t + 'いつものブックマークから、もう一度開いてください。'; try { history.replaceState(null, '', location.pathname + location.search + '#wait=1'); } catch (eH) {} }
+  if (p.done && /^[0-9]+(\.[0-9]+)+(_[0-9]+)?$/.test(p.done)) {
     upd = { v: p.done }; updSave(upd);
     if (isPad) { padStop('更新が済みました。'); return; }
   }
