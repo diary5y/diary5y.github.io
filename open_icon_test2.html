@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>5年日記帳</title>
+<!-- 2026-12-26 アイコンの試験2（絵を埋め込まず、ファイル diary5y-icon-180.png を指す。ほかは open_icon_test.html と同じ）：open_test.html に、下の3行（アイコン）と、移り方の変更（go と pageshow）を入れた。ほかは同じ -->
+<link rel="icon" type="image/png" sizes="180x180" href="diary5y-icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="diary5y-icon-180.png">
+<style>
+  body { font-family: "Meiryo", sans-serif; background: #f5efe3; color: #1e2a44; margin: 0; padding: 40px 16px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  #msg { font-size: 16px; }
+  #log { margin: 24px auto 0; max-width: 640px; text-align: left; font-size: 13px; white-space: pre-wrap; color: #374057; background: #fff; border: 1px solid #d9c5a0; padding: 10px; }
+  #log:empty { display: none; }
+  #warm { position: absolute; left: -2000px; top: 0; width: 800px; height: 600px; border: 0; }
+</style>
+</head>
+<body>
+<h1 id="ttl">5年日記帳</h1>
+<div id="msg">開いています…</div>
+<div id="log"></div>
+<iframe id="warm" title="起こし役"></iframe>
+<script>
+// 5年日記帳 ランチャー(β版、2026-10-18 案2：全員共通のページ1つ。β-3-2)
+// 個人情報はこのページに一切書かない。日記帳のIDと名前は、起動リンクの # の後ろにだけ入る(# の後ろはインターネットに送られない)。
+// 起動リンク：https://diary5y.github.io/open.html#s=(スプレッドシートID)&g=(5年ビューのシートの番号)&n=(日記帳の名前)
+//   min・max(秒)は省略可(試用版の既定 min=0.5・max=2。前は 1・2。2026-10-27：約255時間冷えた状態から0.5秒でも成功)。g があれば5年ビューのシートの一番上で開く(行は指定しない)。
+//   2026-10-19 変更：今日の行を指定して開くと、Googleが開いた後で行まで画面を動かすため、空白が見えてから移る(もっさりする)。
+//   10/17の判断(行を指定しない・今日へは A4 のリンクで移る)に合わせ、行は指定しない形を既定にした。
+//   2026-12-18 変更：既定で今日の行を指定して開く(today=1 で試し、約3秒で今日に着いた。12/18 曉さんと決定)。&today=0 を付けた時だけ行を指定しない。
+//   (10/17〜12/17 は &today=1 を付けた時だけ今日の行を指定していた)
+// 動き：①(today=0 でなければ)端末の日付から5年ビューの今日の行を計算 ②見えない枠で日記帳を起こす(移る先と同じアドレス)
+//   ③枠の読み込みが終わったら移る。min 秒より前には移らず、max 秒で必ず移る ④待つ間は「5年日記帳(名前)を開いています…」
+//   移る時は、このページを「戻る」の履歴に残さない(日記帳で戻るを押した時に、ここへ戻ってまた移るのを防ぐ)。
+// 記録：毎回の経過をこの端末のブラウザの中にだけ保存する(最新20回。IDと名前は入れない)。#log=1 を付けて開くと表示する。
+// 2026-12-25 試用版（曉さんだけが使う。配った方は open.html のまま。日記帳 v0.90.247 以降だけで使う）
+//   ① 待ちの既定を min=0.5・max=2 に（前は 1・2）。見えない枠の読み込みが終わり、0.5秒を過ぎたら移る。コールドスタートの回避（起こして待つ）は残す。
+//      0.5秒より短くしない（12/25 曉さんと決定。更新していない方の「クリックで開く」を守るため）。全員に新しい版が行き渡った後（配ってから約1か月）に 0 へ変える予定。
+//      &min=0&max=0 を付けたリンクだけは待たない（0秒と0.5秒を選べる）。
+//   ② 今日の3日前の見出しを一番上に出す（1月の初めは1月1日）。今日が画面の真ん中あたりに来る。日記帳の A4「今日へジャンプ」（v0.90.250）と同じ計算。
+(function () {
+  var LEAD_DAYS = 3; // 日記帳のコードの VIEW_TODAY_LEAD_DAYS_ と同じにする
+  var KEY = 'diary5yOpenLogTest'; // 試用版の記録は、公開中のページの記録と分ける
+  var t0 = Date.now();
+  var p = {};
+  location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
+    var i = kv.indexOf('=');
+    if (i > 0) { try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+  });
+  function readLog() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function writeLog(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-20))); } catch (e) {} }
+  var ttl = document.getElementById('ttl'), logEl = document.getElementById('log'), msg = document.getElementById('msg'), warm = document.getElementById('warm');
+  if (p.log === '1') {
+    msg.textContent = '開いた時の記録（新しい順、最新20回）';
+    var list = readLog().slice().reverse();
+    logEl.textContent = list.length ? list.map(function (r, n) {
+      return (n + 1) + '. ' + r.start + '　下限' + r.min + '秒・上限' + r.max + '秒・今日の行' + (r.row || 'なし') + '\n   ' + (r.ev || []).join(' / ');
+    }).join('\n') : '記録はまだありません。';
+    return;
+  }
+  // 名前：制御文字を外し、30文字まで。表示は textContent だけ(HTMLとして扱わない)
+  var name = String(p.n || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 30);
+  var full = name ? '5年日記帳（' + name + '）' : '5年日記帳';
+  document.title = full;
+  ttl.textContent = full;
+  var s = String(p.s || '');
+  if (!/^[A-Za-z0-9_-]{25,100}$/.test(s)) { msg.textContent = 'この起動リンクは正しくありません。セットアップの最後に表示された起動リンクを、もう一度コピーしてください。'; return; }
+  var g = String(p.g || '').replace(/[^0-9]/g, '');
+  var minS = Math.max(0, Math.min(10, parseFloat(p.min || '0.5') || 0));
+  var maxS = Math.max(minS, Math.min(30, parseFloat(p.max || '2') || 0));
+  msg.textContent = full + 'を開いています…';
+  var base = 'https://docs.google.com/spreadsheets/d/' + s + '/edit';
+  // today=0 でなければ、5年ビューの今日の行 = 7 + (1月1日からの日数) × 6 を指定する(うるう年の2024年で数える。日記帳のonOpenと同じ式)
+  var useToday = (p.today !== '0') && !!g; // 2026-12-18：既定で今日の行を指定して開く(today=0 の時だけ指定しない。12/18 曉さんと決定：約3秒で今日に着き、途中の空白は気にならない)
+  var row = 0;
+  if (useToday) {
+    var now = new Date();
+    var dayIdx = Math.round((new Date(2024, now.getMonth(), now.getDate()) - new Date(2024, 0, 1)) / 86400000);
+    row = 7 + Math.max(0, dayIdx - LEAD_DAYS) * 6;
+  }
+  var dest = g ? base + '#gid=' + g + (useToday ? '&range=A' + row : '') : base;
+  var rec = { start: new Date().toLocaleString('ja-JP'), min: minS, max: maxS, row: row, ev: [] };
+  var all = readLog(); all.push(rec);
+  function mark(m) { rec.ev.push(((Date.now() - t0) / 1000).toFixed(2) + '秒 ' + m); all[all.length - 1] = rec; writeLog(all); }
+  var loaded = false, gone = false;
+  function go(reason) {
+    if (gone) return; gone = true;
+    mark('日記帳へ移る(' + reason + ')');
+    // 2026-12-26：location.replace だと、ブラウザが移った先(スプレッドシート)の緑のアイコンでこのページのアイコンを上書きする。
+    // リンクを押すのと同じ移り方にすると、このページのアイコンが残る。代わりに、日記帳で「戻る」を押すとこのページに戻る(下の pageshow でまた移る)。
+    var a = document.createElement('a'); a.href = dest; document.body.appendChild(a); a.click();
+  }
+  mark('開始');
+  warm.addEventListener('load', function () {
+    loaded = true; mark('枠の読み込み終了');
+    if ((Date.now() - t0) >= minS * 1000) setTimeout(function () { go('読み込み終了'); }, 100); // 0.1秒：ブラウザがこのページのアイコンを覚える間(12/26 間が無いと時々覚えない。0.03秒以上で毎回覚えた)
+  }, { once: true });
+  warm.src = dest;
+  mark('枠の読み込み開始');
+  setTimeout(function () { if (loaded) go('下限に達した'); }, minS * 1000);
+  setTimeout(function () { go('上限'); }, maxS * 1000);
+  // 「戻る」で、前の表示のまま戻った時：止まって見えないように、もう一度日記帳へ移る
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { gone = false; mark('戻るで来た'); setTimeout(function () { go('戻る'); }, 50); } });
+  window.addEventListener('pagehide', function () { mark('このページを離れた'); });
+})();
+</script>
+</body>
+</html>
