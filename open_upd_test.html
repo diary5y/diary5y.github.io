@@ -19,6 +19,12 @@
   #upd p { margin: 0 0 14px; }
   #upd button { font-size: 18px; padding: 10px 22px; margin: 4px 6px; border-radius: 8px; border: 2px solid #1e2a44; cursor: pointer; background: #fff; color: #1e2a44; }
   #upd #updGo { background: #1e2a44; color: #fff; }
+  .bm { display: none; max-width: 520px; margin: 20px auto 0; text-align: left; font-size: 18px; line-height: 1.7; background: #fff; border: 1px solid #d9c5a0; padding: 18px 22px; }
+  .bm p { margin: 0 0 12px; }
+  .bm ol { margin: 0 0 14px; padding-left: 1.6em; }
+  .bm li { margin: 0 0 10px; }
+  .bm svg { width: 30px; height: 30px; vertical-align: -8px; margin: 0 4px; }
+  #bmDone { display: block; margin: 6px auto 0; font-size: 19px; padding: 12px 34px; border: 0; border-radius: 8px; background: #1e2a44; color: #fff; cursor: pointer; }
   #warm { position: absolute; left: -2000px; top: 0; width: 800px; height: 600px; border: 0; }
 </style>
 </head>
@@ -28,6 +34,16 @@
 <div id="upd">
 <p>5年日記帳の新しい版があります。<br>日記と設定は、そのまま残ります。</p>
 <button id="updGo" type="button">更新する</button><button id="updLater" type="button">今はしない</button>
+</div>
+<div id="bm1" class="bm">
+<p><b>はじめに、このページをブックマークに登録してください。</b><br>初めの1回だけです。</p>
+<ol><li>右上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/></svg>を押す</li><li>「<b>ブックマークに追加</b>」を押す</li><li>登録できたら、下のボタンを押す</li></ol>
+<button id="bmDone" type="button">登録しました</button>
+</div>
+<div id="bm2" class="bm">
+<p><b>あと1つです。ブックマークから、日記帳を開いてください。</b></p>
+<ol><li>左上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 5v14M5.6 8.5h1.6M5.6 11.3h1.6M5.6 14.1h1.6"/></svg>を押す</li><li>「<b>ブックマーク</b>」の一覧で、「<b id="bmName"></b>」を押す</li></ol>
+<p>次からは、このブックマークを押すだけで、日記帳が開きます。</p>
 </div>
 <div id="log"></div>
 <iframe id="warm" title="起こし役"></iframe>
@@ -74,7 +90,8 @@
   }
   // 名前：制御文字を外し、30文字まで。表示は textContent だけ(HTMLとして扱わない)
   var name = String(p.n || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 30);
-  var full = name ? '5年日記帳（' + name + '）' : '5年日記帳';
+  // v= の付いた起動リンク(1.0 からの新しい版が作る)は、日記帳の名前をそのまま使う(「5年日記帳（5年日記帳）」の重なりをなくす)
+  var full = name ? (p.v ? name : '5年日記帳（' + name + '）') : '5年日記帳';
   document.title = full;
   ttl.textContent = full;
   var s = String(p.s || '');
@@ -111,8 +128,22 @@
   // 住所を #wait=1 に替えておく：ブックマークと全く同じ住所のままだと、押しても # が変わらず、上の読み直しが働かないため
   function padStop(t) { msg.textContent = t + 'いつものブックマークから、もう一度開いてください。'; try { history.replaceState(null, '', location.pathname + location.search + '#wait=1'); } catch (eH) {} }
   if (p.done && /^[0-9]+(\.[0-9]+)+(_[0-9]+)?$/.test(p.done)) {
-    upd = { v: p.done }; updSave(upd);
+    upd = upd || {}; upd.v = p.done; updSave(upd);
     if (isPad) { padStop('更新が済みました。'); return; }
+  }
+  // 2026-12-26 新しく始めた方が iPad で初めて開いた時だけ、止まってブックマークの登録を案内する(v= の無い、前からのブックマークでは出さない)
+  //   止まっている間の住所は起動リンクのまま(そのまま登録できる)。「登録しました」の後は #wait=1 に替える(同じタブで押しても開くように)
+  if (isPad && p.v && upd && !upd.bm) {
+    msg.textContent = '';
+    document.getElementById('bmName').textContent = full;
+    document.getElementById('bm1').style.display = 'block';
+    document.getElementById('bmDone').onclick = function () {
+      upd.bm = 1; updSave(upd);
+      document.getElementById('bm1').style.display = 'none';
+      document.getElementById('bm2').style.display = 'block';
+      try { history.replaceState(null, '', location.pathname + location.search + '#wait=1'); } catch (eB) {}
+    };
+    return;
   }
   if (upd && verLess(upd.v || '0', UPD_VERSION) && verLess(p.v || '0', UPD_VERSION) && upd.later !== today0) {
     msg.textContent = '';
