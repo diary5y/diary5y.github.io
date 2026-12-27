@@ -42,7 +42,7 @@
 <div id="notice" class="box"><p id="noticeText"></p>
 <button id="updGo" class="main" type="button"></button><button id="updLater" type="button"></button></div>
 <div id="done" class="box ok"><p id="doneText"></p>
-<button id="doneOpen" class="main" type="button"></button><br><button id="doneReg" class="link" type="button"></button></div>
+<button id="doneOpen" class="main" type="button"></button></div>
 <div id="regPc" class="box left"></div>
 <div id="regPad" class="box left"></div>
 <div id="regPad2" class="box left"></div>
@@ -70,7 +70,7 @@
     app: '5年日記帳', named: function (n) { return '5年日記帳（' + n + '）'; }, opening: function (f) { return f + 'を開いています…'; },
     bad: '日記帳を開けませんでした。<br><b>日記帳の表紙（Cover）にある起動リンクを押してください。</b>',
     notice: '5年日記帳の新しい版があります。<br>日記と設定は、そのまま残ります。', go: '更新する', later: '今はしない',
-    doneT: '更新が済みました。', sameT: 'すでに最新版です。', fromBm: 'ブックマークから、日記帳を開いてください。', open: '日記帳を開く', noBm: 'ブックマークがまだの方はこちら',
+    doneT: '更新が済みました。', sameT: 'すでに最新版です。', fromBm: 'ブックマークから、日記帳を開いてください。', fromAny: 'ブックマークか、日記帳の表紙（Cover）の起動リンクから、日記帳を開いてください。', open: '日記帳を開く',
     pc: '<p><b>このページをブックマークに登録してください。</b></p><ol><li>キーボードの <kbd>{key}</kbd> を押しながら <kbd>D</kbd> を押す</li><li>出てきた窓で「<b>完了</b>」を押す</li><li>下の「<b>日記帳を開く</b>」を押す</li></ol><p>次からは、このブックマークを押すだけで、日記帳が開きます。</p><div class="mid"><button id="pcOpen" class="main" type="button">日記帳を開く</button><br><small>登録が済んでいる方は、そのまま開いてください。</small></div>',
     pad: '<p><b>このページをブックマークに登録してください。</b></p><ol><li>右上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/></svg>を押す</li><li>「<b>ブックマークに追加</b>」を押す<br>→ 押すだけで、登録が終わります。<br><small>窓が出た時は、「保存」を押してください。</small></li><li>下の「<b>登録しました</b>」を押す</li></ol><div class="mid"><button id="padDone" class="main" type="button">登録しました</button><br><small>登録が済んでいる方は、ブックマークから開いてください。</small></div>',
     pad2: '<p><b>あと1つです。ブックマークから、日記帳を開いてください。</b></p><ol><li>左上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 5v14M5.6 8.5h1.6M5.6 11.3h1.6M5.6 14.1h1.6"/></svg>を押す</li><li>「<b>ブックマーク</b>」の一覧で、「<b id="bmName"></b>」を押す</li></ol><p>次からは、このブックマークを押すだけで、日記帳が開きます。</p>'
@@ -78,7 +78,7 @@
     app: '5-Year Diary', named: function (n) { return '5-Year Diary (' + n + ')'; }, opening: function (f) { return 'Opening ' + f + '…'; },
     bad: 'Your diary could not be opened.<br><b>Please open the launch link on the Cover sheet of your diary.</b>',
     notice: 'A new version of 5-Year Diary is available.<br>Your diary and settings will stay as they are.', go: 'Update', later: 'Not now',
-    doneT: 'The update is complete.', sameT: 'Your diary is already up to date.', fromBm: 'Please open your diary from the bookmark.', open: 'Open the diary', noBm: 'If you have not made a bookmark yet',
+    doneT: 'The update is complete.', sameT: 'Your diary is already up to date.', fromBm: 'Please open your diary from the bookmark.', fromAny: 'Please open your diary from the bookmark, or from the launch link on its Cover sheet.', open: 'Open the diary',
     pc: '<p><b>Please bookmark this page.</b></p><ol><li>Hold <kbd>{key}</kbd> and press <kbd>D</kbd></li><li>Click <b>Done</b> in the window that appears</li><li>Click <b>Open the diary</b> below</li></ol><p>From now on, just click this bookmark to open your diary.</p><div class="mid"><button id="pcOpen" class="main" type="button">Open the diary</button><br><small>If you have already bookmarked it, just open the diary.</small></div>',
     pad: '<p><b>Please bookmark this page.</b></p><ol><li>Tap <svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/></svg> at the top right</li><li>Tap <b>Add Bookmark</b><br><small>If a window appears, tap Save.</small></li><li>Tap <b>Done</b> below</li></ol><div class="mid"><button id="padDone" class="main" type="button">Done</button><br><small>If you have already bookmarked it, open the diary from the bookmark.</small></div>',
     pad2: '<p><b>One more step. Please open your diary from the bookmark.</b></p><ol><li>Tap <svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 5v14M5.6 8.5h1.6M5.6 11.3h1.6M5.6 14.1h1.6"/></svg> at the top left</li><li>In <b>Bookmarks</b>, tap <b id="bmName"></b></li></ol><p>From now on, just tap this bookmark to open your diary.</p>'
@@ -119,9 +119,13 @@
   function updSave() { try { if (upd) localStorage.setItem(UK, JSON.stringify(upd)); } catch (eS) {} }
   // 更新係へ行って戻る間だけ、名前と「登録の入口から来た」をこのタブに覚える(更新係には名前を渡さない)
   var back = null, done = ver(p.done), entry = p.r === '1', same = p.same === '1';
+  // 印(v)の無い前の形のリンクは、ブックマークか表紙か見分けられない。本人には聞かず、案内の文に両方を書く。
+  // 表紙から来た方は、更新の後に表紙のリンクが新しい形になるので、次に押した時に登録の案内が出る
+  var oldForm = !ver(p.v);
   if (done) {
     try { back = JSON.parse(sessionStorage.getItem(UK) || 'null'); sessionStorage.removeItem(UK); } catch (eB) { back = null; }
     if (back) { if (!p.n) p.n = back.n; entry = !!back.r; }
+    oldForm = !(back && back.f);
     p.v = done;
     if (upd) { upd.v = done; updSave(); }
   }
@@ -155,7 +159,8 @@
   }
   function openNow() { msg.className = ''; stopMoving(); start(); }
   // iPad：ボタンから日記帳へ移ると、スプレッドシートのアプリで開いてしまう。移らずに、ブックマークから開いてもらう
-  function askBookmark() { show(''); msg.textContent = W.fromBm; keepMoving(); }
+  function fromText() { return oldForm ? W.fromAny : W.fromBm; }
+  function askBookmark() { show(''); msg.textContent = fromText(); keepMoving(); }
   function showReg() {
     if (done) { msg.className = 'ok'; msg.innerHTML = MK + (same ? W.sameT : W.doneT); } else msg.textContent = '';
     if (isPad) {
@@ -171,9 +176,8 @@
   }
   function showDone() {
     msg.textContent = '';
-    $('doneText').innerHTML = MK + W.doneT + (isPad ? '<br>' + W.fromBm : '');
+    $('doneText').innerHTML = MK + W.doneT + (isPad ? '<br>' + fromText() : '');
     $('doneOpen').textContent = W.open; $('doneOpen').style.display = isPad ? 'none' : ''; $('doneOpen').onclick = openNow;
-    $('doneReg').textContent = W.noBm; $('doneReg').onclick = showReg;
     show('done'); keepMoving();
   }
   // 更新済みかどうかは聞かない：印が消えた端末で「更新する」を押しても、更新係が版を見て「もう新しい版」と答え、戻った時に印が付く
@@ -181,7 +185,7 @@
     msg.textContent = '';
     $('noticeText').innerHTML = W.notice; $('updGo').textContent = W.go; $('updLater').textContent = W.later;
     $('updGo').onclick = function () {
-      try { sessionStorage.setItem(UK, JSON.stringify({ n: String(p.n || ''), r: entry ? 1 : 0 })); } catch (eS2) {}
+      try { sessionStorage.setItem(UK, JSON.stringify({ n: String(p.n || ''), r: entry ? 1 : 0, f: oldForm ? 0 : 1 })); } catch (eS2) {}
       location.href = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '');
     };
     $('updLater').onclick = function () { if (upd) { upd.later = today0; updSave(); } next(); };
@@ -208,6 +212,8 @@
     mark('日記帳へ移る(' + reason + ')');
     // location.replace だと、ブラウザが移った先(スプレッドシート)の緑のアイコンでこのページのアイコンを上書きする。
     // リンクを押すのと同じ移り方にすると、このページのアイコンが残る。代わりに、日記帳で「戻る」を押すとこのページに戻る(下の pageshow でまた移る)。
+    // iPad は、この方法だと今日の行へ移らず1月1日で止まったので、住所を置き換える
+    if (isPad) { location.replace(dest); return; }
     var a = document.createElement('a'); a.href = dest; document.body.appendChild(a); a.click();
   }
   mark('開始');
