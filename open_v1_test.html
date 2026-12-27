@@ -51,7 +51,7 @@
 <script>
 // 5年日記帳の起動ページ(全員共通で1つ)。個人情報はこのページに書かない。日記帳の番号と名前は住所の # の後ろにだけ入る(# の後ろはインターネットに送られない)
 // 住所の印：s＝ファイルの番号・g＝5年ビューの番号・n＝名前・v＝その日記帳の版・r=1＝登録の入口(表紙と完了の窓のリンクだけ)・done＝更新係が書いた版・same=1＝更新する前から最新版だった
-//   w＝止まる画面の間だけ付ける数(意味は無い。keepMoving を参照)。min・max(秒)＝移るまでの待ち、today=0＝今日の行を指定しない、log=1＝記録を見る
+//   w＝iPad の止まる画面の間だけ、# の前に付ける数(意味は無い。keepMoving を参照)。min・max(秒)＝移るまでの待ち、today=0＝今日の行を指定しない、log=1＝記録を見る
 // 日記帳のコード側は launcherUrl_。LEAD_DAYS は日記帳の VIEW_TODAY_LEAD_DAYS_ と同じにする
 (function () {
   var UPD_VERSION = '0.90.255';      // 更新係の中の版と同じにする
@@ -95,8 +95,12 @@
   });
   function readLog() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function writeLog(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-20))); } catch (e) {} }
-  // 同じタブで # の後ろだけが変わった時は、ブラウザがページを読み直さないので、自分で読み直す
-  window.addEventListener('hashchange', function () { location.reload(); });
+  // 【決まり】iPad では、このページが自分を読み直して日記帳へ移ることを、一切しない。
+  //   iPad は、ボタンを押した流れで日記帳へ移ると、スプレッドシートのアプリで開く(今日の行へ行かず、メニューも出ない)。自分を読み直してから移っても同じ。
+  //   失敗：2026-12-14(ボタン → 読み直し → 移る)、2026-12-27(登録の画面でブックマーク → 読み直し → 移る)。
+  //   Safari のまま開くのは、ブックマークからページが新しく開いた時だけ。模擬ではアプリを試せないので、test.py は「iPad で読み直したら不合格」にしてある
+  // PC などでは、同じタブで # の後ろだけが変わった時はページが読み直されないので、自分で読み直す
+  if (!isPad) window.addEventListener('hashchange', function () { location.reload(); });
   if (p.log === '1') {
     msg.textContent = '開いた時の記録（新しい順、最新20回）';
     var list = readLog().slice().reverse();
@@ -106,7 +110,7 @@
     return;
   }
   var s = String(p.s || '');
-  if (!/^[A-Za-z0-9_-]{25,100}$/.test(s)) { document.title = ttl.textContent = W.app; msg.className = 'ng'; msg.innerHTML = '<span class="mk">！</span>' + W.bad; return; }
+  if (!/^[A-Za-z0-9_-]{25,100}$/.test(s)) { document.title = ttl.textContent = W.app; msg.className = 'ng'; msg.innerHTML = '<span class="mk">！</span>' + W.bad; keepMoving(location.hash); return; }
   var g = String(p.g || '').replace(/[^0-9]/g, '');
   // 版の番号：点の数字を順に比べ、同じなら _ の後ろを比べる(試験用の 1.0_11 は、1.0 より新しく 1.1 より古い)
   function ver(v) { v = String(v || ''); return /^[0-9]+(\.[0-9]+)+(_[0-9]+)?$/.test(v) ? v : ''; }
@@ -134,18 +138,27 @@
   var full = name ? (p.v ? name : W.named(name)) : W.app; // v の付いたリンクの名前は、日記用カレンダーの名前をそのまま使う
   document.title = ttl.textContent = full;
   // 毎日の入口の住所(r も done も無い形)。ブックマークに残るのはこの形
-  function daily(extra) {
+  function daily() {
     var h = '#s=' + s + (g ? '&g=' + g : '') + (name ? '&n=' + encodeURIComponent(name) : '') + (p.v ? '&v=' + p.v : '');
     ['min', 'max', 'today'].forEach(function (k) { if (p[k]) h += '&' + k + '=' + encodeURIComponent(p[k]); });
-    return h + (extra || '');
+    return h;
   }
-  function setAddr(extra) { try { history.replaceState(null, '', location.pathname + location.search + daily(extra)); } catch (eH) {} }
-  // ブックマークと今の住所が全く同じだと、同じタブでブックマークを押しても何も起きないことがある。iPad では、止まる画面の間、終わりの数を3秒ごとに変えておく
+  function setAddr(w, raw) {
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^w=/.test(x); });
+    if (w) q.push('w=' + w);
+    try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + (raw || daily())); } catch (eH) {}
+  }
+  // iPad の止まる画面の間は、# の前の数を3秒ごとに変えておく。ブックマークを押した時に、別の住所としてページが新しく開く(上の【決まり】)。
+  // # の後ろの数では、同じページのままになるので駄目。数は時計から作り、前に登録した住所と重ならないようにする
   // (PC では変えない：住所が変わると、登録した直後の☆が未登録の形に戻って見えるため。PC はボタンで開ける)
-  var moveTimer = null, moveN = 0;
-  function keepMoving() { if (!isPad || moveTimer) return; setAddr('&w=' + (++moveN)); moveTimer = setInterval(function () { setAddr('&w=' + (++moveN)); }, 3000); }
-  function stopMoving() { if (moveTimer) { clearInterval(moveTimer); moveTimer = null; } setAddr(''); }
-  if (entry || done || p.w) setAddr('');
+  var moveTimer = null;
+  function keepMoving(raw) {
+    if (!isPad || moveTimer) return;
+    function next() { setAddr(Math.floor(Date.now() / 1000), raw); }
+    next(); moveTimer = setInterval(next, 3000);
+  }
+  function stopMoving() { if (moveTimer) { clearInterval(moveTimer); moveTimer = null; } setAddr(); }
+  if (entry || done || p.w || /[?&]w=/.test(location.search)) setAddr(); // p.w：2026-12-27 までの試しで登録した形
 
   var minS = Math.max(0, Math.min(10, parseFloat(p.min || '0.5') || 0));
   var maxS = Math.max(minS, Math.min(30, parseFloat(p.max || '2') || 0));
@@ -212,7 +225,7 @@
     mark('日記帳へ移る(' + reason + ')');
     // location.replace だと、ブラウザが移った先(スプレッドシート)の緑のアイコンでこのページのアイコンを上書きする。
     // リンクを押すのと同じ移り方にすると、このページのアイコンが残る。代わりに、日記帳で「戻る」を押すとこのページに戻る(下の pageshow でまた移る)。
-    // iPad は、この方法だと今日の行へ移らず1月1日で止まったので、住所を置き換える
+    // iPad は、2026-12-25 に実物で合格した方法(住所を置き換える)のまま
     if (isPad) { location.replace(dest); return; }
     var a = document.createElement('a'); a.href = dest; document.body.appendChild(a); a.click();
   }
