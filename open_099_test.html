@@ -80,6 +80,7 @@
 <script>
 // 5年日記帳の起動ページ(全員共通で1つ)。個人情報はこのページに書かない。日記帳の番号と名前は住所の # の後ろにだけ入る(# の後ろはインターネットに送られない)
 // 住所の印：s＝ファイルの番号・g＝5年ビューの番号・n＝名前・v＝その日記帳の版・r=1＝登録の入口(表紙と完了の窓のリンクだけ)・done＝更新係が書いた版・same=1＝更新する前から最新版だった
+//   go=1＝更新のページの「日記帳を開く」を押して戻った(済んだ画面を出さずに、日記帳を開く。PC だけ)
 //   upd=1＝日記帳の「新しい版があります」の窓から来た(住所は #upd=1&?s=…&g=… の形)。お知らせを飛ばして、許可の案内から始める
 //   w＝iPad の止まる画面の間だけ、# の前に付ける数(意味は無い。keepMoving を参照)。min・max(秒)＝移るまでの待ち、today=0＝今日の行を指定しない、log=1＝記録を見る
 // 日記帳のコード側は launcherUrl_。LEAD_DAYS は日記帳の VIEW_TODAY_LEAD_DAYS_ と同じにする
@@ -164,6 +165,7 @@
     if (back) { if (!p.n) p.n = back.n; entry = !!back.r; }
     p.v = done;
     if (upd) { upd.v = done; updSave(); }
+    try { localStorage.setItem('diary5yPerm', UPD_URL); } catch (eP) {} // 更新のページから戻った＝許可が済んでいる。次の更新からは、許可の案内を飛ばす(更新のページの住所が変わったら、また出す)
   }
   var name = String(p.n || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 30);
   p.v = ver(p.v);
@@ -230,6 +232,8 @@
   // もう許可が済んでいる時は、窓がすぐ開いて、そのまま進む。iPad と狭い画面は窓を出さず、このまま更新のページへ移る
   function showPerm() {
     try { sessionStorage.setItem(UK, JSON.stringify({ n: String(p.n || ''), r: entry ? 1 : 0 })); } catch (eS2) {}
+    var permOk = false; try { permOk = localStorage.getItem('diary5yPerm') === UPD_URL; } catch (eQ) {}
+    if (permOk) { location.href = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '') + (ja ? '' : '&l=en') + '&auto=1'; return; }
     msg.textContent = '';
     $('permTop').innerHTML = W.perm[0]; $('permPics').innerHTML = W.perm[1];
     var url = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '') + (ja ? '' : '&l=en'), win = null, on = false, c = screen;
@@ -262,7 +266,7 @@
   }
   if (isPhone) { start(); return; } // スマートフォンでは止まらない(更新も登録の案内もしない)
   if (fromDiary && !done) { showPerm(); return; }
-  if (done) { if (entry || isPad) showReg(); else if (!same) showDone(); else start(); return; }
+  if (done) { if (entry || isPad) showReg(); else if (!same && p.go !== '1') showDone(); else start(); return; }
   var seen = (upd && verLess(p.v || '0', upd.v || '0')) ? upd.v : (p.v || '0');
   var old = verLess(seen, UPD_VERSION);
   if (entry) { if (old) showNotice(showReg); else showReg(); return; }
