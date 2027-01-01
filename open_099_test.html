@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>5年日記帳</title>
+<!-- 試し用（正式版の起動ページの元）。配る時は open.html と open-b5.html に同じ中身を置く -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAbkUlEQVR42pWba4xd13Xff2vvc+6dmTsPkjN8iCIpiRZFSaQsiXqYftI2ENeObAO2QbmB034wirponKBJ86lAESspUNQt4KSp3dhIkwY2mjaM7frtyIlsKZZlkbT1sPiQKFEiRVJDajjkcB733nPO3qsf9j6vIWWjQ1zOnTtz992Ptf7rv/5rbeGNvv7gDwwPPeTLH3c98OCdTvS9gt4nsF1V13jFoKD4a4+hIAK6+jUAMaj6+EP4Eo1/K+FlxSDq+WVfIgYBL8hlhZMqesiKfeTId/7mmTdaS+v91xx1/37LgQMOkFs//ODHBT4FvFWs7aoqqmGmCkh7edUi4wravxUwvpo5qopK/bf1bmk1NdH2Z0h8qrL68wQxEl73fgg8ocIXj3/zb/4PoI01/YoNiH948/s/std2ks9Zm+5VVbwrUFUvquFcBUG1mnc5Z9VfMrwqpjFplfCQ+jgBDWNUeyBxExqLXW0uwdTC0QgiIsYkCSIGdflPNSt+9/j3v/7Ta22CtNe+3x44cMDd8sGP/ZYxyR+LkcRluUNABBNn+AaHrWEwVVRMY7LhL8rfSeMjtTpJLdfampLG9xuCtZRTltV70ZhVtChVFY96bJpa732h3v2bF7791c+v3gRbPtm3b1/y3e9+1+18YP9n0u7IZ31RiDrnxRj7RotvGbixiBgwEvxSBGMFg8VisMYgxoTfGQPxIUbC6/H9IoIRqU0aQ+Z8+JskjmEMXqNZSLAGidMTqWzSiDFGnXOANWnngambdsilb3z1h/v27UtOnTrlq+0uT/7WDz74r2238/kiGxSo2msvur348HFCtrxSn5JGMxYwDTyoLV1q6234T8uqAVVPxwjrJjpcWclZyTyu8BTGMjU10QJR0dqtaNiICoiiHnU26SR+MPitF77/9S+Ua5bSJHZ+4GP3SpL8FPUoat4IINtrUcRY+vPzbJpeh6JMrVuLsUnj7RXqoV5RNHxXDacIePWo0/DdlyDr6fczrh8v+KNP3sW3//ElpmY2s3FmnKPPn+Z/PfYKyeQa1PvgfrrKLaI7aGM/QcKOObf3+e999TD791vD7bcHhBS+KEasV//G0YH2CYkYXJ7jV/ps2bmTsckpuhOTaNpBut32oxO+m3QETTv4JIEkRU0SHxY1FmcMTgyFQkFwk6kxy5VBwVceeYEvP3yMXVvGeHDPJItXlrEimAZIro4SzSiLeiSxVo18cf/+/Zbbb1fDQw/5nSv6Uel09hR55gSxvzTuNj5EjAHnECMMsyGFd2RZTp7lZMOMbDgkG2YMB+XzIYPhgOFgQDYYMhyGRzYYkmcZeZbj8oKiKPDq8d7h1OM85A7mlz0vXhjy3771PDesS0l9jo+RqLJK0zrydhwWsZpnLu129zw71I/y0EPeBBPU30FVRUBFrxkjRDX4swbMjlQAg+A9DHJF1YQZiCAS8Fp9+R7FK3iv1Rg+uoHi8dT8QgBDAEab2ACUkRR1jKKmg00M1he4woPXar76qwK9GNR7xcnvAJhbH3hwt4i8BZeLiFjRBhmJo5kYr3RVPLdh80itsn0KOhQB4LxHPXhPXKTHu7bvq4afccHv8RrAE602DMAYQUTxKM57UM+VoeMnxy+HcdUHc9f6IUrLLdpWoNYVhYC+5dYHPrLbeF+8zyZJqooTjaRDFfESIENrctOKxAGn8N7ztp3ruW9rl1QzClfgXYH3DlWH94r3YbHeR6BTxXtfgWI5VsUN0Ahu9YLKzRNVnKQ8/NwSeREsvkK7OF8J+4T4wDylsTGoot47Y5IUr+8zonp/WLRp241evXtVqClPUBWXF2j/MoPhkEHmws9xY3x5qt6HBauPK1SMKMaEkIgoxoZ4oXGDQiDwOOdQF17DR+apMDqSBOasjROSVRbfWnhp2FJHBpX7ExGzPTA0FW2byrWDQUl544enRnjh/JDTBy+yPFTW4HHeYTFoIxPS6knYjP4wq9ghXskKR7ebYoTKMrx3YQN8OPl6ClphSzkfockD2mGwggKtcDIyerM98apTEpBU2jH+jTlQhZMGvAgnz/e5c0eXNF0Jcd1rpLd6FQnyQDe17N6+lUGWMRhmuMKxdf04z750nrnLA1Jrg/s4j3ce9Y7q3OKBa8tEFRWpTjoc7uoDbCVYEgnZVFJxJ40hREFUwgDXGiN+QjQhBOh0LM4rruHnEk3NlJxewVhhOCzYedMMf/Lbb8NnK6gasiLnsadO86NDL2LEoj64QsCJsAH1orVlVdXJitYWJ3V+0mAIzXBYEjJJKtIoisQFrXKamKZKK40FRaK/EkEKlKIogs9r8G8XbbFMIvMsZ8v6cf7dnz3CwSOvMTM5QpblvPr6MsYkJEZa2FHSakWiS9i47PC5XoMoIVpzYq2ShKtPv2KwBB0jKUGtze5rf5KmslGevgSUVVNjAfgK7Z0PcUjKzDk6rDoB7+kmyjOzi9juKJf6ytkLA0bSBOcdReFJU9PwMwUfgdH5ypy0NOdGFiiriG8jz35Dd0609FVdleA0npX/a0xnNRImiSFRJZxEOK1IAK6hcfi4oVunO0zeuYlzF/vcv30No7bgv37jKIsDS6eTcv7SgMSamPjWEaeK+0pFfqpk22uVWldnHK2wCcICVThFlaREJu89YqQ6+pIRlgMpdQiq8npf769vJjhahrM6e1f1eFUSAz88fIrnXp7DAnOz43ziLev4k9/cwV88dp6XL3lmLw8x0iBjPm6qBuIU0h9fhb9wiHE+kaurKiLgS7du5AjBejViVCOtruKvKmH88q+1JiRag5BIpVmFkynnrD6+rQxleYznBYPhgO8fepULl4e887ZpZi/n/JfvnGamk7N21HJ2biWEwsjxEXBFCIdoBMToEsE6/GoZKoJzwC3RNkukQe5KkI47qlUEaPIfLYNpcwfLl6pQI9H8NS6+pL++mrx6z2CYs2XdKJ958Fa2rkl49Bez7NrSY90oLCws0R8MuH6mR5pEwSOgXCRXISpUTLLcoNI6o76oDQLUfN58WkY4qSQ6kYbX+6uItaJo/C7V6A1rqXL89uJ9XLi64HP9YcEtGzr8+puUEQuLGRw+Mcf6USHzCYdeXuLIK/O4Ir4vPvIsx0U2WOsF7ZCsJnBgabFCXSVH1+uSuIZE1SO+JM9SkrXGANHDSgrclBfQiAMxs3O+CoMiDQAjRIbRbsLhFy/xPzrKSCdh7WhBL4H37Jrhz38yz9FzfUa7Cc5FHdAHMjTICpx3EUc8vgqrJbev5cQqm9UycvmrFbwGpiX44Ahaq5CljBTHaEieIrXzVMKAjyfvoDRTr4ipeX1pjqkR5vvwzWcvccf1Y2xZkzCSGP70H17j+OyQXtfi8yLgskhwIe/IsywywsgNRKhpVoRqbYSd8gPjJmmT2cfFx6mHMOhL1CxF+kqHbooNvrWZgcMHmQtVvHPB5AuPugLnS41caoAFulbInPD4i8uIKoX3JNYwMdYJWFFNPGKI8+SZo8hLkcQjYms+EH3ZCy0qfJWkLqvz4sgDquKD1vG+dcqqV9EIXY0PPpi/94pzBd65YDkqiIlWVQql8dxG01haEAEXokW5AqXUBh0oFFke8aTUDHxDnWwLqtIidW+gYVd6pJLUEKkV8ZBr+EyVITdCjteAHRr9P7hCPCUkbIJbnQ1qeMnXJEK1dhcfabUQ3cl5ijyP6XTkIqWAYgw1aBlMI1IFKKhxrcLAdjwgCWvw1SBVXrCqONGq65Un6YmmTsCAptIjtfRV1wO1pSVUCUsJSr7k/b4RaRRXBDAs8wPFRH4iYTNMxKKQ1FOVX7SW8xqpQrWJqpCUA4UJ+VXCml6lbutVmWE9We8ViUpPNYw0JOuGLN60CoUq8akjB5V0VhQ+/r6kwL7KDoPZ13RXtC0NVy7dLFZWdQdHEnbONPJr38oEVhcrS38OyopE19F68lEOEzHVZLQlCtSkq168a+uBqg2xBHyhdYYYw1twmTJ8+Tpzi+yvzAtU2wdWk6NgJ4lXwbpa6qqIXUUypLV7GilmnWsLWe4Y5K5KT6OeFY2yikZgFNUyclBR2RIDaFiOoZFiO1dJXyXblCZgqm1M0cd8X1omK6tL+HGsBO9RI3FQqUHmqgJkua2+zrdEyV3BlrUjvOXmKR4/ssTQBYBr5WBaixUhM45xJKbR5esa83otraT0Lu+pyV/49LxQbLe9mErxqaLUVXErRowS1T1JWYYq/SqcQFtYq8CqrOmVLuAFaww3ru+ycSQnEU/fCeJdZfZSmmEjL67NMi61jP1a83RtAKZv4UMw+eumEi5mpUP5OHxZGqZdq5dmo4KvNsL7AKex0CGoN+BNnfGUCK8SX6fOEqMFgJLljmPnB/QLxWhD469qfXUi40s252tuX2acTa5fvc95Cqc4FyKVQ1kzKnzi/mmMSBXP6030EcdcrcU1hONyXeqljAIliOg1yUNlQg34l1IWU48VePrMCr0ij2jsI4jFyLBabImWGSpBsYIUcwwRGiSsIbDYJGJL4Bfee8TnFUZVobrRbVGTujZ5lbrtJPQeKD6cdIsFRlJTbkzpIuUifB2qnCpOYawT6vki0pDRyvG00vUl5g74oCkSw5s0Mk0RDb0GKGIMNrWICIvLGfNXlrn9uh5OCRbX5L9SbpKPoKcN769KLjG8lpog9eSuqq2VBEJXxezmEy8kxoJJGOaupprOx/qgqTJCUW1rF9qW7yRWnNVYjFjoJBibY1xOapQP3bOB2zeNsHWqwxcePoGY6QCQRlpljLrFplaNW20KUtcjkjo+ruq5oW5SkNbIjcQihi+TWJZen2XrZMJImpCkHYwJXWB5lsfoUo+vrSgQDTnugIkdJNYYnBomzDILC4usHUuYmhpjmHn++NtHWCwSzISuSo6oWaA0WHKbjId5R0ksaQW8VsFhVZVMV7UfxEHEGJaX++y9ZQOf+si7UUl45hdHWVy4zIaN13HP3bsx1mCTFGND4xJlC4xoxSmk0RklxoAq3dExnv7ZYV76yTe59cbbuHvvu7i8kvGzF8+zsys8OpuTdrsxRTZtxbhxVtowuzKjj/GCBK948TEBiSdVhr9ST5CGThCtgkhBVUP6e2Ulx3TG6Pam6C9eZEov0B+upTe1BkTodEZI0rAJxtjYLySN/D1mlVoEDdR5OiNj2O5YiAIkjE6t58T5l1k/0UFEYgGm5BitFbfLg82fK7iIa952/7tfkDTZoaGeJb+0M6IFD5GRofQvzpMN+tyweT026fL+3RP8i1/fye996RCn5z0jneBpYgRrLcYkwS2k5hhVMuQczoeFORV6usT7tjqeuqBMzKxn3OZs7Fm+cniOeR1jpNNBjfBLQtjq6lyopFkj6ooTSZ076BusuFl3a6gLWiN8d3INxhrOzi0wf3GJ97/5Tt5081bmF37Is89fYHx8lHJ7DSb2UEisHrUFVyrN3lM4z2RX0H6H2aWC6cWc8bERvn2x4ApdRkeSlmxPgw1WWoZII7uRVcVNAhNcLS034cS3WUR0iTLFLUOV0pmcoqugnVHOLHg++9c/JxkdZ2qD0hsbiWFa6g2UVdpD4HPxX80dvFeODD1JV5hbVvwSdLs9Rq2JMl2U8PGNQlCk1E1MqxKz8nl0gS33vvMFkyQ7VDW6eERoaagskXCINFsY6hpBndsHhPdZn+V+Rm9sBJN2YkyPixZawoteVYG6GrzKPgCp6oxlt0up/9c5ByKVXC9XG3+128ZYca44kTQFxEpTpG5GKK19mBVVKooq1hrSxEYFGPI8SFadNMF0Rlkz2osLMpVmb0SC2ttMe6Op+jhOaJgUcucxRoLooyXj08h1PEYgGxaoCp1OWIaJlS3vQtdRYkxdNbpG266oJ6HKyHxcrLY6vb0PnZs3b16DNYG4WSNcXhry+sIK1ghZVjAzOUontcxeXiZNUlSFQV6gvmB0tINBGGQZeeFIjeBdUaW6IIyNdDEmKMFeYXqqx0pW0B8WZeDGGiUvChJjcIXjunVjJNZybn6FNDEM8wIVmBjpkFrh8vIQa2NXeinRUesqIR2uMbglGgiCqJAXji3TPf7y9z9AYjx5oayd7PHlvz/GQ3/1I6anesxd6vPZf/lubtw8w2/84VcZ5p4kFe7esYmRjuXQ86+RO+Wf3H0DnQSOnZ6nm1hWBgPe/uYbKYqCv/77Z7E2Yce2DUyMd3jfW3bygyePszxUNk9PsLgy4JMf2MO3Hj/Otx8/ztzFRT790T1cWc75j3/2MP/h334IVfi7gyd4xx3b6Ha6/PdvHMJKxLFoCVUeYyoqHLajlLGk4n0CxlA4x+bpcf7n957ia48dZWp8FGOEhb5jYnyEhZUhd9w0zdt2Xc/nvnaI99yznQ/t3cHXH3+e62amGB/r8uxL57l8ZZF7t6/lTZvX8uNnXmFmTY/LV1bYtWUNWzdO8Zff+RmbZ8bodQVXFPzgJ0d49z07+MrfPcO5uUUG/RXWf+xeeqmh8PDP3n8H63sJ06OWf/rBe5hKPZO9EXyW07Vw8MgrNVpV0kAoqhA1D6+QOPVqMfWipV1K8uqZGE05dnqO588sMDayQuFhamKU1BrwBb/34F7+8/9+nC997xhv3bWJPdvv4w//6gwHj59jOMgQa9GioL8y4MzsJU6cnuPSlT5zl5Y4PXuJRBQvFrUJXoU8z7njls0ce2mWC5dWKBCyLOfyYp/FlSHGCB97xw7mLl4iMcK+N2/i8uIAVWWYZQzzgqV+XrYFBoJVHm1DkxBVTQQWGnmooBKSQwWjHl8UWDzv2r2NXTes56ZNE/z4uTN89+BJVnJ415038uNnT3HL1hk+/t6djCWWwcqQu7av575dN3H89Bx/+8PnEHUULqfX7bF14xTTU2N0O5apsRRjhHSkSz9TBrljxBoSgQuXr/Cb792BV+EXL19g24ZJkiTIX/NXBqwMHR7PhYtLjHRSisIyzD2vX1qmN2JDrUGTun5Zq52qqHh0IRGxJ42Y+3wF+1qRnsIpo6nh0LFzHDt5gfnFPntv3cgf/fO3s2FyhC997whPv3iBJ4/lfO3ff5i//cfnyZ2S5QXPn7nEd372Kuo9k6Nd+sMC5z2j3YStGyaZGh+hmxh6HcNgMMAPh5BaVpb7JL0Oc1f6XFnOufvGaY6+Os8zJ+f40/97mKdPXmSsmwQ5ywr9XLluZoKxTkJWeNavGeXU7Bz77tzOy+evcGkpI7WmVrskyM1RQTpp1MjBRs23LnGrIj7E6lfnlnjpwiIrmXLgxy/y8KETfPj+GxgfS1E8168bpcgzOlboWiiKHGMNu2/cwCfffxedTgpph253hMvLQw6fOM8zL57n0PNnefX1RUQ9Ps/Js4x7tk8zaoVeKsxMpiwPchaWc4ZO+NaTJzk7vxS6R8TjC8eN68dRr1y8ssKVfkZvtMOOzWvJ8oy5S4tYExjn6lI5qhj1B41R97Av8hyw6l2owLggW2VFQa9j+FcfuI2Z8RQxQtpJWMlc6OAQw8Y1Y8xMdPn8Nw4h3rN5MmU4zLhuzSjregm+yOmNpGijkJmkKZJ0sEla9RCLwHCY8Wt3bqFrPBt6CffduJblpRUG/SFXlvqgys7rp/DqODe/TOaC/P6Dp04xcJ4Xz15i87oeu25Yx59962nEJI2iT1Nqw7rC5c6Zh82Zw0885wr3ZFnhLJUUkQiC3vGJd97EO27bwOzCMjs2T/HON2/jO4dPsZx5Xp1b4tCLF/jez89w8MQsL5yZR1U5+srrPPLMaf7i4aPMLw0xJhRQN68bZe+t13Hvzk28dddWbrl+DWPdFLEpxliGWUava0ksvH5pCe8K3rxtnLfuWMsDezaz/2034QrPfzrwc5wIjx05yxMvvM6t10+x5+aNPHdylg1To/zGe25jpBOSrpIxhnolzlirin/y/LNPPGcBxjdsXhLkwZARiinzfWsNiwPHc69c5NYbZtg2M8H79tzAY8+d48uPvUSnk2BESa1hpJMiCOsmuuzZsYlHnn4VVBgb6WCMkBeemzdNMTu/zI+eO8dyP2Pu0gq9bsLs5T5Hzy5ijLB350ZOzS5wpZ9z6vwiL5yd586bN3HbtrVs2zDBK7MLHDm9wErmufOmaV69sMj10z2mxzv8+fd/wbFzi8wt9Hn77q08cfw8roxwUhNssdaout9fmj17NHSms1827jp50CTpHg2lXVuScGMNgzywt3UTXRaWMxaHBeOjnaDsVtgZcMOgdCwsZ6FDPO2kodBhLIVz5IWSpmHjQrO4p/DKZG8M9Y6EnMXlLFSYUfJ4kyS1NgijxtAb6yJiMVrgvVI4zzAvsElCb7RDVkBRFHS6HayYKGoYUO+sTax37ufndmy5nwMHVGC/hQNuevfd96aS/rQS5kRKmRZjgoxcOEdiDUbqrjC9huqbF441YwkbpsY4df4yvZEugyxncmwEm1oGhaPwhk1TI2TeMz42wslzC6SJJXeOsY5lYWlAryOMdy2LA0d/6DDWohLLZDGnKPmLiXMNRWMTGV/7CqOgPly4Yu/sUz85zP791sJRZf9+2//RP5wd37hlzo50P6jeuzoBlEoZtmgrStQ9ORr3SzDGUDjP3ls2sHvrJNetG6M/zElTy82bJukYmJkcxTvHe3dvYd14h7u2r+eV85e55fopNk91+bW7buDJE+fZMj3Gx952M0+fvEB/6KvuMRGtruy0dIvGIbT6h8JeOdtJE5z/7deefuIb5V2pAM0HDjj27Utmf/HkF3xRPGTTThIzI4f6qnLrS7m8WXCo9dzGDbqEbmIZHzHcONNjemK0qhnmzjEY5HRQ1vZSElFeOjePCKwd63D+0hJn5xZQhdtvmOZnJ85x85aZII1bExdtqtJWAG3fbgwp7xt4j9fQdmLSJPFF8dC5p5/4Avv2JeXdwfqSwKOPFuzfb1976onPFJn7NCIOI9Z759Q5p85p89rs1eJR+8XT832OnVlEbZfX5pexEiZv4lnlTpmdX+TiQp9uYlFXsLCUoWJ5aXYpjDG3zI5tmxhJTNWjVDZBSVkW15C0iTZ6HYN/OlXnBKx679ww+/RrTz3xGfbvtzz6aPErr85uuOP+vcbo50D2Bg3dV+VKkXh1ttk41bzVKUJRhEtP0+MpcwsDup0kpMGxY6zwnolOwuIgY81Yh+XM0R8WrJ0coz/0YC0ez9RowuJKHmK6+oaC3KwrSF0hVURFjRGDiuKc+6k4+d0Lx3/+q6/OXuvy9MZd935cxX8K5K3WJF01hlb7SKkXtmpQ9ZOicKTGxsZGrVpWRMC7cGvE+QC0RoTCe6yx0XfDhiXG1D0DpaDSvkLeutHiinwoGi5Pnz9y+P/z8nR959xAfeV8/a677rSm815jkvtUdLtH14jHlOXtVkPyqotnqqtehHYZR9rqYFmREhpV5VJKk3a/hgSR1YNcNionHf6QK/wjrx85+Ezjw0y7YbD++n/DSbuGYGM3mQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="diary5y-icon-v1.png">
+<style>
+  body { font-family: "Meiryo", sans-serif; background: #f5efe3; color: #1e2a44; margin: 0; padding: 40px 16px; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  #msg { font-size: 16px; }
+  #log { margin: 24px auto 0; max-width: 640px; text-align: left; font-size: 13px; white-space: pre-wrap; color: #374057; background: #fff; border: 1px solid #d9c5a0; padding: 10px; }
+  #log:empty { display: none; }
+  .box { display: none; max-width: 520px; margin: 20px auto 0; font-size: 18px; line-height: 1.7; background: #fff; border: 1px solid #d9c5a0; padding: 18px 22px; }
+  .box p { margin: 0 0 14px; }
+  .ok, #msg.ok { background: #E6F4EA; color: #1E5631; border-color: #8CC9A1; }
+  .ok button.link { color: inherit; }
+  #msg.ok { display: inline-block; border: 1px solid; border-radius: 8px; padding: 8px 20px; }
+  .ok .mk { font-weight: bold; font-size: 1.25em; margin-right: .4em; }
+  #msg.ng { display: inline-block; max-width: 520px; text-align: left; border: 1px solid #E3A6A1; border-radius: 8px; padding: 14px 20px; background: #FBE3E3; color: #7A1F1F; }
+  .ng .mk { font-weight: bold; font-size: 1.25em; margin-right: .4em; }
+  .left { text-align: left; }
+  .box ol { margin: 0 0 14px; padding-left: 1.6em; }
+  .box li { margin: 0 0 10px; }
+  .box small { font-size: 15px; color: #5f6b7a; }
+  .box svg { width: 30px; height: 30px; vertical-align: -8px; margin: 0 4px; }
+  .box button { font-family: inherit; font-size: 18px; padding: 11px 24px; margin: 4px 6px; border-radius: 8px; border: 2px solid #9aa0a6; cursor: pointer; background: #fff; color: #5f6368; }
+  .box button.main { background: #0B8043; border-color: #0B8043; color: #fff; }
+  .box button.link { border: 0; background: none; color: #1e2a44; font-size: 15px; text-decoration: underline; padding: 8px; }
+  .mid { text-align: center; }
+  kbd { font-family: inherit; border: 1px solid #1e2a44; border-radius: 4px; padding: 1px 8px; }
+  .rowc{container-type:inline-size;max-width:800px;margin:12px auto 6px}
+  .row{display:flex;gap:6px;justify-content:center;align-items:center}
+  .stp{width:240px;flex:none}
+  .stp p{margin:0 0 6px;font-weight:bold;text-align:left;font-size:16px;line-height:30px;white-space:nowrap}
+  .arr{font-size:26px;font-weight:bold;color:#0B8043;line-height:1.1;padding-top:36px}
+  .ord{font-size:20px;font-weight:bold;color:#0B8043;margin:2px 0}
+  @container (max-width:774px){.row{flex-direction:column}
+  .arr{transform:rotate(90deg);padding:0}
+  }
+  .no{display:inline-block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#0B8043;color:#fff;text-align:center;margin-right:6px}
+  .pic{position:relative;height:150px;background:#eef1f6;border:1px solid #c5cbd6;border-radius:8px;padding:8px;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.5;color:#444}
+  .card{background:#fff;border-radius:8px;height:100%;padding:12px 10px;box-sizing:border-box;position:relative}
+  .ln{height:7px;background:#dfe3ea;border-radius:4px;margin:0 0 7px}
+  .pink{background:#fbe3e3;border-radius:6px;padding:10px 8px;margin-top:6px}
+  .pink u{color:#7a1f1f;font-size:12px;white-space:nowrap;font-weight:bold}
+  .bt{position:absolute;bottom:12px;padding:4px 0;width:39%;text-align:center;border:1px solid #888;border-radius:16px;font-size:13px;color:#1a56c4;background:#fff}
+  .ring{outline:4px solid #d93025;outline-offset:3px;border-radius:14px}
+  .ck{display:inline-block;width:15px;height:15px;border-radius:3px;background:#1a56c4;color:#fff;text-align:center;line-height:15px;font-size:12px;margin-right:7px;vertical-align:middle}
+  .big{font-size:20px;font-weight:bold}
+  .sm{font-size:15px;color:#555}
+  body.side{box-sizing:border-box;margin:0}
+  body.side .rowc{margin-top:8px}
+  #perm { display: none; } #perm .box { display: block; max-width: 660px; padding: 12px 18px; margin: 10px auto; } #perm .mid button { margin: 6px; }
+  #warm { position: absolute; left: -2000px; top: 0; width: 800px; height: 600px; border: 0; }
+</style>
+</head>
+<body>
+<h1 id="ttl">5年日記帳</h1>
+<div id="msg"></div>
+<div id="notice" class="box"><p id="noticeText"></p>
+<button id="updGo" class="main" type="button"></button><button id="updLater" type="button"></button></div>
+<div id="perm"><div class="box" id="permTop"></div><div id="permPics"></div></div>
+<div id="done" class="box ok"><p id="doneText"></p>
+<button id="doneOpen" class="main" type="button"></button></div>
+<div id="regPc" class="box left"></div>
+<div id="regPad" class="box left"></div>
+<div id="regPad2" class="box left"></div>
+<div id="log"></div>
+<iframe id="warm" title="" aria-hidden="true"></iframe>
+<script>
+// 5年日記帳の起動ページ(全員共通で1つ)。個人情報はこのページに書かない。日記帳の番号と名前は住所の # の後ろにだけ入る(# の後ろはインターネットに送られない)
+// 住所の印：s＝ファイルの番号・g＝5年ビューの番号・n＝名前・v＝その日記帳の版・r=1＝登録の入口(表紙と完了の窓のリンクだけ)・done＝更新係が書いた版・same=1＝更新する前から最新版だった
+//   upd=1＝日記帳の「新しい版があります」の窓から来た(住所は #upd=1&?s=…&g=… の形)。お知らせを飛ばして、許可の案内から始める
+//   w＝iPad の止まる画面の間だけ、# の前に付ける数(意味は無い。keepMoving を参照)。min・max(秒)＝移るまでの待ち、today=0＝今日の行を指定しない、log=1＝記録を見る
+// 日記帳のコード側は launcherUrl_。LEAD_DAYS は日記帳の VIEW_TODAY_LEAD_DAYS_ と同じにする
+(function () {
+  var UPD_VERSION = '0.99.05';       // 更新係の中の版と同じにする
+  var UPD_URL = 'https://script.google.com/macros/s/AKfycbwrOscSFkI_i0S2n89PbjTBneeTSH2unBGHjSlJigbOFhE2hXwovhcuk419YTP2ppsb/exec';
+  var NOTICE_UNTIL = '2027-03-31';   // 「済んだ」印を消す端末(iPad・Mac の Safari)のブックマークで、お知らせを出す最後の日。配る日の2か月後にする
+  var LEAD_DAYS = 3;
+  var KEY = 'diary5yOpenLogTest';
+  var t0 = Date.now();
+  var ua = navigator.userAgent;
+  var isPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isPhone = !isPad && /iPhone|iPod|Android/.test(ua);
+  var isMac = !isPad && /Macintosh/.test(ua);
+  var forgets = isPad || (isMac && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua));
+  var ja = /^ja/i.test(navigator.language || 'ja');
+  var W = ja ? {
+    app: '5年日記帳', named: function (n) { return '5年日記帳（' + n + '）'; }, opening: function (f) { return f + 'を開いています…'; },
+    bad: '日記帳を開けませんでした。<br><b>日記帳の表紙（Cover）にあるリンクを押してください。</b>',
+    notice: '5年日記帳の新しい版があります。<br>日記と設定は、そのまま残ります。', go: '更新する', later: '今はしない',
+    perm: ["<div class=\"big\">初めの1回だけ、Google の許可が要ります</div><div class=\"ord\">①→②→③の順に実行する</div><div><b>文章は読まなくて大丈夫です。</b>赤い丸の所を押してください。</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">許可へ進む</button></div><div id=\"permWait\" style=\"display:none\"><b>右の窓で押してください。</b> 出ない画面は、飛ばして大丈夫です。</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>青いボタンを押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>「〜 に移動」を押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>〜 に移動（安全でないサイト）</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>「すべて選択」→「次へ」</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>すべて選択</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">キャンセル</div><div class=\"bt ring\" style=\"right:12px\">次へ</div></div></div></div></div></div>"],
+    doneT: '更新が済みました。', sameT: 'すでに最新版です。', open: '日記帳を開く',
+    pc: '<p><b>このページをブックマークに登録してください。</b></p><ol><li>キーボードの <kbd>{key}</kbd> を押しながら <kbd>D</kbd> を押す</li><li>出てきた窓で「<b>完了</b>」を押す</li><li>下の「<b>日記帳を開く</b>」を押す</li></ol><p>次からは、このブックマークを押すだけで、日記帳が開きます。</p><div class="mid"><button id="pcOpen" class="main" type="button">日記帳を開く</button><br><small>登録が済んでいる方は、そのまま開いてください。</small></div>',
+    padT: 'このページをブックマークに登録してください。', padT2: 'ブックマークがまだの方は、このページを登録してください。',
+    pad: '<p><b>{t}</b></p><ol><li>右上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/></svg>を押す</li><li>「<b>ブックマークに追加</b>」を押す<br>→ 押すだけで、登録が終わります。<br><small>窓が出た時は、「保存」を押してください。</small></li><li>下の「<b>登録しました</b>」を押す</li></ol><div class="mid"><button id="padDone" class="main" type="button">登録しました</button><br><small>登録が済んでいる方は、ブックマークから開いてください。</small></div>',
+    pad2: '<p><b>あと1つです。ブックマークから、日記帳を開いてください。</b></p><ol><li>左上の<svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 5v14M5.6 8.5h1.6M5.6 11.3h1.6M5.6 14.1h1.6"/></svg>を押す</li><li>「<b>ブックマーク</b>」の一覧で、「<b id="bmName"></b>」を押す</li></ol><p>次からは、このブックマークを押すだけで、日記帳が開きます。</p>'
+  } : {
+    app: '5-Year Diary', named: function (n) { return '5-Year Diary (' + n + ')'; }, opening: function (f) { return 'Opening ' + f + '…'; },
+    bad: 'Your diary could not be opened.<br><b>Please open the link on the Cover sheet of your diary.</b>',
+    notice: 'A new version of 5-Year Diary is available.<br>Your diary and settings will stay as they are.', go: 'Update', later: 'Not now',
+    perm: ["<div class=\"big\">Google needs your permission (first time only)</div><div class=\"ord\">Follow the steps ①→②→③</div><div><b>You do not need to read the text.</b> Just click the red circles.</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">Continue</button></div><div id=\"permWait\" style=\"display:none\"><b>Use the window on the right.</b> Skip any screen that does not appear.</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>Click the blue button</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>Click \"Go to …\"</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>Go to … (unsafe)</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>Select all → Continue</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>Select all</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">Cancel</div><div class=\"bt ring\" style=\"right:12px\">Continue</div></div></div></div></div></div>"],
+    doneT: 'The update is complete.', sameT: 'Your diary is already up to date.', open: 'Open the diary',
+    pc: '<p><b>Please bookmark this page.</b></p><ol><li>Hold <kbd>{key}</kbd> and press <kbd>D</kbd></li><li>Click <b>Done</b> in the window that appears</li><li>Click <b>Open the diary</b> below</li></ol><p>From now on, just click this bookmark to open your diary.</p><div class="mid"><button id="pcOpen" class="main" type="button">Open the diary</button><br><small>If you have already bookmarked it, just open the diary.</small></div>',
+    padT: 'Please bookmark this page.', padT2: 'If you have not made a bookmark yet, please bookmark this page.',
+    pad: '<p><b>{t}</b></p><ol><li>Tap <svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/></svg> at the top right</li><li>Tap <b>Add Bookmark</b><br><small>If a window appears, tap Save.</small></li><li>Tap <b>Done</b> below</li></ol><div class="mid"><button id="padDone" class="main" type="button">Done</button><br><small>If you have already bookmarked it, open the diary from the bookmark.</small></div>',
+    pad2: '<p><b>One more step. Please open your diary from the bookmark.</b></p><ol><li>Tap <svg viewBox="0 0 24 24" fill="none" stroke="#1e2a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9.5 5v14M5.6 8.5h1.6M5.6 11.3h1.6M5.6 14.1h1.6"/></svg> at the top left</li><li>In <b>Bookmarks</b>, tap <b id="bmName"></b></li></ol><p>From now on, just tap this bookmark to open your diary.</p>'
+  };
+  var MK = '<span class="mk">✓</span>'; // うまくいった画面は緑と ✓(更新係のページとそろえる)
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['notice', 'perm', 'done', 'regPc', 'regPad', 'regPad2'].forEach(function (x) { $(x).style.display = (x === id) ? 'block' : 'none'; }); }
+  var ttl = $('ttl'), logEl = $('log'), msg = $('msg'), warm = $('warm');
+  document.documentElement.lang = ja ? 'ja' : 'en';
+  var p = {};
+  location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
+    var i = kv.indexOf('=');
+    if (i > 0) { try { p[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+  });
+  function readLog() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
+  function writeLog(list) { try { localStorage.setItem(KEY, JSON.stringify(list.slice(-20))); } catch (e) {} }
+  // 【決まり】iPad では、このページが自分を読み直して日記帳へ移ることを、一切しない。
+  //   iPad は、ボタンを押した流れで日記帳へ移ると、スプレッドシートのアプリで開く(今日の行へ行かず、メニューも出ない)。自分を読み直してから移っても同じ。
+  //   失敗：2026-12-14(ボタン → 読み直し → 移る)、2026-12-27(登録の画面でブックマーク → 読み直し → 移る)。
+  //   Safari のまま開くのは、ブックマークからページが新しく開いた時だけ。模擬ではアプリを試せないので、test.py は「iPad で読み直したら不合格」にしてある
+  // PC などでは、同じタブで # の後ろだけが変わった時はページが読み直されないので、自分で読み直す
+  if (!isPad) window.addEventListener('hashchange', function () { location.reload(); });
+  if (p.log === '1') {
+    msg.textContent = '開いた時の記録（新しい順、最新20回）';
+    var list = readLog().slice().reverse();
+    logEl.textContent = list.length ? list.map(function (r, n) {
+      return (n + 1) + '. ' + r.start + '　下限' + r.min + '秒・上限' + r.max + '秒・今日の行' + (r.row || 'なし') + '\n   ' + (r.ev || []).join(' / ');
+    }).join('\n') : '記録はまだありません。';
+    return;
+  }
+  var fromDiary = p.upd === '1';
+  if (fromDiary && !p.s) p.s = p['?s'];
+  var s = String(p.s || '');
+  if (!/^[A-Za-z0-9_-]{25,100}$/.test(s)) { document.title = ttl.textContent = W.app; msg.className = 'ng'; msg.innerHTML = '<span class="mk">！</span>' + W.bad; keepMoving(location.hash); return; }
+  var g = String(p.g || '').replace(/[^0-9]/g, '');
+  // 版の番号：点の数字を順に比べる(配る前の版は 0.99.01 の形)
+  function ver(v) { v = String(v || ''); return /^[0-9]+(\.[0-9]+)+(_[0-9]+)?$/.test(v) ? v : ''; }
+  function verKey(v) { var a = String(v).split('_'), n = a[0].split('.'); return [n[0], n[1], n[2], a[1]].map(function (x) { return parseInt(x, 10) || 0; }); }
+  function verLess(a, b) { var x = verKey(a), y = verKey(b); for (var i = 0; i < 4; i++) if (x[i] !== y[i]) return x[i] < y[i]; return false; }
+  // この端末の印：済んだ版(v)と「今はしない」の日(later)。日記帳の番号そのものは残さない。残せない時は null
+  function hash(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  var UK = 'diary5yUpd_' + hash(s), upd = null, today0 = new Date().toDateString();
+  try { upd = JSON.parse(localStorage.getItem(UK) || '{}'); localStorage.setItem(UK, JSON.stringify(upd)); } catch (eU) { upd = null; }
+  function updSave() { try { if (upd) localStorage.setItem(UK, JSON.stringify(upd)); } catch (eS) {} }
+  // 更新係へ行って戻る間だけ、名前と「登録の入口から来た」をこのタブに覚える(更新係には名前を渡さない)
+  var back = null, done = ver(p.done), entry = p.r === '1', same = p.same === '1';
+  if (done) {
+    try { back = JSON.parse(sessionStorage.getItem(UK) || 'null'); sessionStorage.removeItem(UK); } catch (eB) { back = null; }
+    if (back) { if (!p.n) p.n = back.n; entry = !!back.r; }
+    p.v = done;
+    if (upd) { upd.v = done; updSave(); }
+  }
+  var name = String(p.n || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 30);
+  p.v = ver(p.v);
+  var full = name ? (p.v ? name : W.named(name)) : W.app; // v の付いたリンクの名前は、日記用カレンダーの名前をそのまま使う
+  document.title = ttl.textContent = full;
+  // 毎日の入口の住所(r も done も無い形)。ブックマークに残るのはこの形
+  function daily() {
+    var h = '#s=' + s + (g ? '&g=' + g : '') + (name ? '&n=' + encodeURIComponent(name) : '') + (p.v ? '&v=' + p.v : '');
+    ['min', 'max', 'today'].forEach(function (k) { if (p[k]) h += '&' + k + '=' + encodeURIComponent(p[k]); });
+    return h;
+  }
+  function setAddr(w, raw) {
+    var q = location.search.replace(/^\?/, '').split('&').filter(function (x) { return x && !/^w=/.test(x); });
+    if (w) q.push('w=' + w);
+    try { history.replaceState(null, '', location.pathname + (q.length ? '?' + q.join('&') : '') + (raw || daily())); } catch (eH) {}
+  }
+  // iPad の止まる画面の間は、# の前の数を3秒ごとに変えておく。ブックマークを押した時に、別の住所としてページが新しく開く(上の【決まり】)。
+  // # の後ろの数では、同じページのままになるので駄目。数は時計から作り、前に登録した住所と重ならないようにする
+  // (PC では変えない：住所が変わると、登録した直後の☆が未登録の形に戻って見えるため。PC はボタンで開ける)
+  var moveTimer = null;
+  function keepMoving(raw) {
+    if (!isPad || moveTimer) return;
+    function next() { setAddr(Math.floor(Date.now() / 1000), raw); }
+    next(); moveTimer = setInterval(next, 3000);
+  }
+  function stopMoving() { if (moveTimer) { clearInterval(moveTimer); moveTimer = null; } setAddr(); }
+  if (entry || done || p.w || /[?&]w=/.test(location.search)) setAddr(); // p.w：2026-12-27 までの試しで登録した形
+
+  var minS = Math.max(0, Math.min(10, parseFloat(p.min || '0.5') || 0));
+  var maxS = Math.max(minS, Math.min(30, parseFloat(p.max || '2') || 0));
+  var base = 'https://docs.google.com/spreadsheets/d/' + s + '/edit';
+  // 5年ビューの今日の行 = 7 + (1月1日からの日数) × 6(うるう年の2024年で数える。日記帳と同じ式)。LEAD_DAYS 日前を一番上にする
+  var useToday = (p.today !== '0') && !!g, row = 0;
+  if (useToday) {
+    var now = new Date();
+    var dayIdx = Math.round((new Date(2024, now.getMonth(), now.getDate()) - new Date(2024, 0, 1)) / 86400000);
+    row = 7 + Math.max(0, dayIdx - LEAD_DAYS) * 6;
+  }
+  function openNow() { msg.className = ''; stopMoving(); start(); }
+  // iPad：ボタンから日記帳へ移ると、スプレッドシートのアプリで開いてしまう(【決まり】)。移る代わりに、どの終わりの画面でもこの登録の案内を出す。
+  // ブックマークがまだの方はその場で登録でき、ある方は今あるブックマークから開ける
+  function showReg() {
+    if (done) { msg.className = 'ok'; msg.innerHTML = MK + (same ? W.sameT : W.doneT); } else msg.textContent = '';
+    if (isPad) {
+      $('regPad').innerHTML = W.pad.replace('{t}', entry ? W.padT : W.padT2); $('regPad2').innerHTML = W.pad2; $('bmName').textContent = full;
+      $('padDone').onclick = function () { msg.className = ''; msg.textContent = ''; show('regPad2'); };
+      show('regPad');
+    } else {
+      $('regPc').innerHTML = W.pc.replace('{key}', isMac ? '⌘' : 'Ctrl');
+      $('pcOpen').onclick = openNow;
+      show('regPc');
+    }
+    keepMoving();
+  }
+  function showDone() {
+    msg.textContent = '';
+    $('doneText').innerHTML = MK + W.doneT;
+    $('doneOpen').textContent = W.open; $('doneOpen').onclick = openNow;
+    show('done'); keepMoving();
+  }
+  // 許可の案内：左に絵を残し、右の小さな窓で Google の許可を進めてもらう。更新のページが窓の中で開けた合図(kyoka-open)を受けたら、窓を閉じて、このページが更新のページへ進む
+  // もう許可が済んでいる時は、窓がすぐ開いて、そのまま進む。iPad と狭い画面は窓を出さず、このまま更新のページへ移る
+  function showPerm() {
+    try { sessionStorage.setItem(UK, JSON.stringify({ n: String(p.n || ''), r: entry ? 1 : 0 })); } catch (eS2) {}
+    msg.textContent = '';
+    $('permTop').innerHTML = W.perm[0]; $('permPics').innerHTML = W.perm[1];
+    var url = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '') + (ja ? '' : '&l=en'), win = null, on = false, c = screen, w = 600;
+    function next() { if (!on) return; on = false; try { if (win) win.close(); } catch (eW) {} location.href = url; }
+    window.addEventListener('message', function (e) {
+      if (e.data === 'kyoka-open' && /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) next();
+    });
+    $('permGo').onclick = function () {
+      if (!isPad && c.availWidth >= 1100) {
+        try { win = window.open(url, 'kyoka', 'popup=yes,width=' + w + ',height=' + (c.availHeight - 70) + ',left=' + ((c.availLeft || 0) + c.availWidth - w - 10) + ',top=' + (c.availTop || 0)); } catch (eO) { win = null; }
+      }
+      if (!win) { location.href = url; return; }
+      on = true; document.body.classList.add('side');
+      document.body.style.width = Math.max(360, Math.min(window.innerWidth, c.availWidth - w - 40)) + 'px';
+      $('permGo').style.display = 'none'; $('permWait').style.display = '';
+      // 窓が閉じられた時は、もう一度押せるように戻す(合図は待ち続ける。窓が開いていても、閉じたように見えることがあるため)
+      var t = setInterval(function () { if (!on) { clearInterval(t); return; } if (win.closed) { clearInterval(t); document.body.classList.remove('side'); document.body.style.width = ''; $('permGo').style.display = ''; $('permWait').style.display = 'none'; } }, 700);
+    };
+    document.body.style.paddingTop = '14px'; // 絵3枚が、スクロールしないで見える高さにする
+    show('perm'); keepMoving();
+  }
+  // 更新済みかどうかは聞かない：印が消えた端末で「更新する」を押しても、更新係が版を見て「もう新しい版」と答え、戻った時に印が付く
+  function showNotice(next) {
+    msg.textContent = '';
+    $('noticeText').innerHTML = W.notice; $('updGo').textContent = W.go; $('updLater').textContent = W.later;
+    $('updGo').onclick = function () {
+      showPerm();
+    };
+    $('updLater').onclick = function () { if (upd) { upd.later = today0; updSave(); } next(); };
+    show('notice'); keepMoving();
+  }
+  if (isPhone) { start(); return; } // スマートフォンでは止まらない(更新も登録の案内もしない)
+  if (fromDiary && !done) { showPerm(); return; }
+  if (done) { if (entry || isPad) showReg(); else if (!same) showDone(); else start(); return; }
+  var seen = (upd && verLess(p.v || '0', upd.v || '0')) ? upd.v : (p.v || '0');
+  var old = verLess(seen, UPD_VERSION);
+  if (entry) { if (old) showNotice(showReg); else showReg(); return; }
+  var ymd = new Date(), iso = ymd.getFullYear() + '-' + ('0' + (ymd.getMonth() + 1)).slice(-2) + '-' + ('0' + ymd.getDate()).slice(-2);
+  if (old && upd && upd.later !== today0 && !(forgets && iso > NOTICE_UNTIL)) { showNotice(isPad ? showReg : openNow); return; }
+  start();
+  function start() {
+  show('');
+  msg.textContent = W.opening(full);
+  var dest = g ? base + '#gid=' + g + (useToday ? '&range=A' + row : '') : base;
+  var rec = { start: new Date().toLocaleString('ja-JP'), min: minS, max: maxS, row: row, ev: [] };
+  var all = readLog(); all.push(rec);
+  function mark(m) { rec.ev.push(((Date.now() - t0) / 1000).toFixed(2) + '秒 ' + m); all[all.length - 1] = rec; writeLog(all); }
+  var loaded = false, gone = false;
+  function go(reason) {
+    if (gone) return; gone = true;
+    mark('日記帳へ移る(' + reason + ')');
+    // location.replace だと、ブラウザが移った先(スプレッドシート)の緑のアイコンでこのページのアイコンを上書きする。
+    // リンクを押すのと同じ移り方にすると、このページのアイコンが残る。代わりに、日記帳で「戻る」を押すとこのページに戻る(下の pageshow でまた移る)。
+    // iPad は、2026-12-25 に実物で合格した方法(住所を置き換える)のまま
+    if (isPad) { location.replace(dest); return; }
+    var a = document.createElement('a'); a.href = dest; document.body.appendChild(a); a.click();
+  }
+  mark('開始');
+  warm.addEventListener('load', function () {
+    loaded = true; mark('枠の読み込み終了');
+    if ((Date.now() - t0) >= minS * 1000) setTimeout(function () { go('読み込み終了'); }, 100); // 0.1秒：ブラウザがこのページのアイコンを覚える間(間が無いと時々覚えない)
+  }, { once: true });
+  warm.src = dest;
+  mark('枠の読み込み開始');
+  setTimeout(function () { if (loaded) go('下限に達した'); }, minS * 1000);
+  setTimeout(function () { go('上限'); }, maxS * 1000);
+  // 「戻る」で、前の表示のまま戻った時：止まって見えないように、もう一度日記帳へ移る
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { gone = false; mark('戻るで来た'); setTimeout(function () { go('戻る'); }, 50); } });
+  window.addEventListener('pagehide', function () { mark('このページを離れた'); });
+  }
+})();
+</script>
+</body>
+</html>
