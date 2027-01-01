@@ -39,7 +39,9 @@
   .stp p{margin:0 0 6px;font-weight:bold;text-align:left;font-size:16px;line-height:30px;white-space:nowrap}
   .arr{font-size:26px;font-weight:bold;color:#0B8043;line-height:1.1;padding-top:36px}
   .ord{font-size:20px;font-weight:bold;color:#0B8043;margin:2px 0}
-  @container (max-width:774px){.row:not(.r2){flex-direction:column}
+  @container (min-width:600px) and (max-width:774px){.row:not(.r2){zoom:.77}
+  }
+  @container (max-width:599px){.row:not(.r2){flex-direction:column}
   .row:not(.r2) .arr{transform:rotate(90deg);padding:0}
   }
   @container (max-width:520px){.r2{flex-direction:column}
