@@ -39,8 +39,11 @@
   .stp p{margin:0 0 6px;font-weight:bold;text-align:left;font-size:16px;line-height:30px;white-space:nowrap}
   .arr{font-size:26px;font-weight:bold;color:#0B8043;line-height:1.1;padding-top:36px}
   .ord{font-size:20px;font-weight:bold;color:#0B8043;margin:2px 0}
-  @container (max-width:774px){.row{flex-direction:column}
-  .arr{transform:rotate(90deg);padding:0}
+  @container (max-width:774px){.row:not(.r2){flex-direction:column}
+  .row:not(.r2) .arr{transform:rotate(90deg);padding:0}
+  }
+  @container (max-width:520px){.r2{flex-direction:column}
+  .r2 .arr{transform:rotate(90deg);padding:0}
   }
   .no{display:inline-block;width:30px;height:30px;line-height:30px;border-radius:50%;background:#0B8043;color:#fff;text-align:center;margin-right:6px}
   .pic{position:relative;height:150px;background:#eef1f6;border:1px solid #c5cbd6;border-radius:8px;padding:8px;box-sizing:border-box;text-align:left;font-size:12px;line-height:1.5;color:#444}
@@ -95,7 +98,7 @@
     app: '5年日記帳', named: function (n) { return '5年日記帳（' + n + '）'; }, opening: function (f) { return f + 'を開いています…'; },
     bad: '日記帳を開けませんでした。<br><b>日記帳の表紙（Cover）にあるリンクを押してください。</b>',
     notice: '5年日記帳の新しい版があります。<br>日記と設定は、そのまま残ります。', go: '更新する', later: '今はしない',
-    perm: ["<div class=\"big\">初めの1回だけ、Google の許可が要ります</div><div class=\"ord\">①→②→③の順に実行する</div><div><b>文章は読まなくて大丈夫です。</b>赤い丸の所を押してください。</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">許可へ進む</button></div><div id=\"permWait\" style=\"display:none\"><b>右の窓で押してください。</b> 出ない画面は、飛ばして大丈夫です。</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>青いボタンを押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>「〜 に移動」を押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>〜 に移動（安全でないサイト）</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>「すべて選択」→「次へ」</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>すべて選択</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">キャンセル</div><div class=\"bt ring\" style=\"right:12px\">次へ</div></div></div></div></div></div>"],
+    perm: ["<div class=\"big\">初めの1回だけ、Google の許可が要ります</div><div class=\"ord\">①→②→③の順に実行する</div><div><b>文章は読まなくて大丈夫です。</b>赤い丸の所を押してください。</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">許可へ進む</button></div><div id=\"permWait\" style=\"display:none\"><b>横の窓で押してください。</b> 出ない画面は、飛ばして大丈夫です。</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>青いボタンを押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>「〜 に移動」を押す</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>〜 に移動（安全でないサイト）</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>「すべて選択」→「次へ」</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>すべて選択</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">キャンセル</div><div class=\"bt ring\" style=\"right:12px\">次へ</div></div></div></div></div></div>"],
     doneT: '更新が済みました。', sameT: 'すでに最新版です。', open: '日記帳を開く',
     pc: '<p><b>このページをブックマークに登録してください。</b></p><ol><li>キーボードの <kbd>{key}</kbd> を押しながら <kbd>D</kbd> を押す</li><li>出てきた窓で「<b>完了</b>」を押す</li><li>下の「<b>日記帳を開く</b>」を押す</li></ol><p>次からは、このブックマークを押すだけで、日記帳が開きます。</p><div class="mid"><button id="pcOpen" class="main" type="button">日記帳を開く</button><br><small>登録が済んでいる方は、そのまま開いてください。</small></div>',
     padT: 'このページをブックマークに登録してください。', padT2: 'ブックマークがまだの方は、このページを登録してください。',
@@ -105,7 +108,7 @@
     app: '5-Year Diary', named: function (n) { return '5-Year Diary (' + n + ')'; }, opening: function (f) { return 'Opening ' + f + '…'; },
     bad: 'Your diary could not be opened.<br><b>Please open the link on the Cover sheet of your diary.</b>',
     notice: 'A new version of 5-Year Diary is available.<br>Your diary and settings will stay as they are.', go: 'Update', later: 'Not now',
-    perm: ["<div class=\"big\">Google needs your permission (first time only)</div><div class=\"ord\">Follow the steps ①→②→③</div><div><b>You do not need to read the text.</b> Just click the red circles.</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">Continue</button></div><div id=\"permWait\" style=\"display:none\"><b>Use the window on the right.</b> Skip any screen that does not appear.</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>Click the blue button</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>Click \"Go to …\"</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>Go to … (unsafe)</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>Select all → Continue</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>Select all</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">Cancel</div><div class=\"bt ring\" style=\"right:12px\">Continue</div></div></div></div></div></div>"],
+    perm: ["<div class=\"big\">Google needs your permission (first time only)</div><div class=\"ord\">Follow the steps ①→②→③</div><div><b>You do not need to read the text.</b> Just click the red circles.</div><div class=\"mid\"><button id=\"permGo\" class=\"main\" type=\"button\">Continue</button></div><div id=\"permWait\" style=\"display:none\"><b>Use the small window.</b> Skip any screen that does not appear.</div>", "<div class=\"rowc\"><div class=\"row\"><div class=\"stp\"><p><span class=\"no\">1</span>Click the blue button</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:62%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"ln\" style=\"width:78%\"></div><div class=\"ring\" style=\"position:absolute;right:14px;bottom:16px;background:#4285f4;color:#fff;font-size:13px;padding:7px 14px;border-radius:3px\">REVIEW PERMISSIONS</div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">2</span>Click \"Go to …\"</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:70%\"></div><div class=\"ln\" style=\"width:90%\"></div><div class=\"pink\"><div class=\"ln\" style=\"width:88%\"></div><span class=\"ring\"><u>Go to … (unsafe)</u></span></div></div></div></div><span class=\"arr\">→</span><div class=\"stp\"><p><span class=\"no\">3</span>Select all → Continue</p><div class=\"pic\"><div class=\"card\"><div class=\"ln\" style=\"width:74%\"></div><div style=\"margin:9px 0 9px\"><span class=\"ring\" style=\"padding:2px 8px 2px 4px\"><span class=\"ck\">✓</span><b>Select all</b></span></div><div class=\"ln\" style=\"width:80%\"></div><div class=\"bt\" style=\"left:12px;color:#888\">Cancel</div><div class=\"bt ring\" style=\"right:12px\">Continue</div></div></div></div></div></div>"],
     doneT: 'The update is complete.', sameT: 'Your diary is already up to date.', open: 'Open the diary',
     pc: '<p><b>Please bookmark this page.</b></p><ol><li>Hold <kbd>{key}</kbd> and press <kbd>D</kbd></li><li>Click <b>Done</b> in the window that appears</li><li>Click <b>Open the diary</b> below</li></ol><p>From now on, just click this bookmark to open your diary.</p><div class="mid"><button id="pcOpen" class="main" type="button">Open the diary</button><br><small>If you have already bookmarked it, just open the diary.</small></div>',
     padT: 'Please bookmark this page.', padT2: 'If you have not made a bookmark yet, please bookmark this page.',
@@ -219,27 +222,28 @@
     $('doneOpen').textContent = W.open; $('doneOpen').onclick = openNow;
     show('done'); keepMoving();
   }
-  // 許可の案内：左に絵を残し、右の小さな窓で Google の許可を進めてもらう。更新のページが窓の中で開けた合図(kyoka-open)を受けたら、窓を閉じて、このページが更新のページへ進む
+  // 小さな窓を、案内と重ならない側に出す(右で足りれば右、足りなければ広い側)
+  function openSide(u,name){var c=screen,L=c.availLeft||0,T=c.availTop||0,A=c.availWidth,W=600,w=null,b=document.body,x=window.screenX||0,o=window.outerWidth||window.innerWidth,z=Math.max(1,o/window.innerWidth);if(z<1.06)z=1;try{w=window.open(u,name,"popup=yes,width="+W+",height="+(c.availHeight-70)+",left="+(L+A-W-10)+",top="+T);}catch(e){w=null;}if(!w)return null;try{if(w.outerWidth>W)W=Math.min(w.outerWidth,A-300);}catch(e){}var r=L+A-W-10-x-20,l=x+o-(L+W+10)-20,right=r>=420||r>=l;try{w.moveTo(right?L+A-W-10:L,T);}catch(e){}b.classList.add("side");b.style.width=Math.max(290,Math.min(window.innerWidth,Math.floor((right?r:l)/z)))+"px";b.style.marginLeft=right?"0":"auto";window.scrollTo(0,0);return w;}function closeSide(){var b=document.body;b.classList.remove("side");b.style.width=b.style.marginLeft="";}
+  // 許可の案内：絵を残し、横の小さな窓で Google の許可を進めてもらう。更新のページが窓の中で開けた合図(kyoka-open)を受けたら、窓を閉じて、このページが更新のページへ進む
   // もう許可が済んでいる時は、窓がすぐ開いて、そのまま進む。iPad と狭い画面は窓を出さず、このまま更新のページへ移る
   function showPerm() {
     try { sessionStorage.setItem(UK, JSON.stringify({ n: String(p.n || ''), r: entry ? 1 : 0 })); } catch (eS2) {}
     msg.textContent = '';
     $('permTop').innerHTML = W.perm[0]; $('permPics').innerHTML = W.perm[1];
-    var url = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '') + (ja ? '' : '&l=en'), win = null, on = false, c = screen, w = 600;
+    var url = UPD_URL + '?s=' + encodeURIComponent(s) + (g ? '&g=' + g : '') + (ja ? '' : '&l=en'), win = null, on = false, c = screen;
     function next() { if (!on) return; on = false; try { if (win) win.close(); } catch (eW) {} location.href = url; }
     window.addEventListener('message', function (e) {
       if (e.data === 'kyoka-open' && /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(e.origin)) next();
     });
     $('permGo').onclick = function () {
       if (!isPad && c.availWidth >= 1100) {
-        try { win = window.open(url, 'kyoka', 'popup=yes,width=' + w + ',height=' + (c.availHeight - 70) + ',left=' + ((c.availLeft || 0) + c.availWidth - w - 10) + ',top=' + (c.availTop || 0)); } catch (eO) { win = null; }
+        win = openSide(url, 'kyoka');
       }
       if (!win) { location.href = url; return; }
-      on = true; document.body.classList.add('side');
-      document.body.style.width = Math.max(360, Math.min(window.innerWidth, c.availWidth - w - 40)) + 'px';
+      on = true;
       $('permGo').style.display = 'none'; $('permWait').style.display = '';
       // 窓が閉じられた時は、もう一度押せるように戻す(合図は待ち続ける。窓が開いていても、閉じたように見えることがあるため)
-      var t = setInterval(function () { if (!on) { clearInterval(t); return; } if (win.closed) { clearInterval(t); document.body.classList.remove('side'); document.body.style.width = ''; $('permGo').style.display = ''; $('permWait').style.display = 'none'; } }, 700);
+      var t = setInterval(function () { if (!on) { clearInterval(t); return; } if (win.closed) { clearInterval(t); closeSide(); $('permGo').style.display = ''; $('permWait').style.display = 'none'; } }, 700);
     };
     document.body.style.paddingTop = '14px'; // 絵3枚が、スクロールしないで見える高さにする
     show('perm'); keepMoving();
